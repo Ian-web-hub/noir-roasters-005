@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZSD_005_OUTPUT_SRV_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZSD_005_C_OUTPUTType" sap:label="Consumption layer Output" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="OutputGuid"/>
+                </Key>
+                <Property Name="OutputGuid" Type="Edm.Guid" Nullable="false" sap:label="Output_ID" sap:quickinfo="Output ID element"/>
+                <Property Name="BatchGuid" Type="Edm.Guid" sap:label="Batch_Id" sap:quickinfo="Batch_ID element"/>
+                <Property Name="BatchNr" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Batch_Nr" sap:quickinfo="Batch nr element"/>
+                <Property Name="RoastProfile" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Profile" sap:quickinfo="Correcte profile element"/>
+                <Property Name="InputKg" Type="Edm.Decimal" Precision="13" Scale="3"/>
+                <Property Name="OutputKg" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Output_Kg" sap:quickinfo="Output kg element"/>
+                <Property Name="LossPercentage" Type="Edm.Decimal" Precision="7" Scale="2" sap:label="Loss_PCT" sap:quickinfo="Loss PCT tabel"/>
+                <Property Name="CukyField" Type="Edm.String" MaxLength="5" sap:semantics="currency-code"/>
+                <Property Name="CostPerKg" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="CukyField" sap:label="Cost_Kg" sap:quickinfo="Cost per kg element"/>
+                <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Time Stamp Long Form" sap:quickinfo="UTC time stamp in long form (YYYYMMDDhhmmss,mmmuuun)"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name"/>
+                <Property Name="LastChangedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Time Stamp Long Form" sap:quickinfo="UTC time stamp in long form (YYYYMMDDhhmmss,mmmuuun)"/>
+            </EntityType>
+            <EntityType Name="ZSD_005_VH_BATCHType" sap:label="Value Help Batch" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="BatchGuid"/>
+                </Key>
+                <Property Name="BatchGuid" Type="Edm.Guid" Nullable="false" sap:label="Batch_Id" sap:quickinfo="Batch_ID element"/>
+                <Property Name="BatchNr" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Batch_Nr" sap:quickinfo="Batch nr element"/>
+            </EntityType>
+            <EntityType Name="ZSD_005_VH_PROFILEType" sap:label="Value Help Profile" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RoastProfile"/>
+                </Key>
+                <Property Name="RoastProfile" Type="Edm.String" Nullable="false" MaxLength="15" sap:display-format="UpperCase" sap:label="Profile" sap:quickinfo="Correcte profile element"/>
+            </EntityType>
+            <EntityContainer Name="ZSD_005_OUTPUT_SRV_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZSD_005_C_OUTPUT" EntityType="ZSD_005_OUTPUT_SRV_SRV.ZSD_005_C_OUTPUTType" sap:content-version="1"/>
+                <EntitySet Name="ZSD_005_VH_BATCH" EntityType="ZSD_005_OUTPUT_SRV_SRV.ZSD_005_VH_BATCHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZSD_005_VH_PROFILE" EntityType="ZSD_005_OUTPUT_SRV_SRV.ZSD_005_VH_PROFILEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="ZSD_005_OUTPUT_SRV_SRV.ZSD_005_OUTPUT_SRV_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <atom:link rel="self" href="https://M02P.UCC.CLOUD:443/sap/opu/odata/sap/ZSD_005_OUTPUT_SRV_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://M02P.UCC.CLOUD:443/sap/opu/odata/sap/ZSD_005_OUTPUT_SRV_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

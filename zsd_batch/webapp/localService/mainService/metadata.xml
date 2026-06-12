@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://M02P.UCC.CLOUD:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZSD_005_BATCH_SRV_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ZSD_005_C_BATCHType" sap:label="Consumption layer Batch" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="BatchGuid"/>
+                </Key>
+                <Property Name="BatchGuid" Type="Edm.Guid" Nullable="false" sap:label="Batch_Id" sap:quickinfo="Batch_ID element"/>
+                <Property Name="BatchNr" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Batch_Nr" sap:quickinfo="Batch nr element"/>
+                <Property Name="RoastProfile" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Profile" sap:quickinfo="Correcte profile element" sap:value-list="fixed-values"/>
+                <Property Name="RoastDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date" sap:quickinfo="Field of type DATS"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="15" sap:display-format="UpperCase" sap:label="Correcte batch status element" sap:heading="" sap:value-list="fixed-values"/>
+                <Property Name="Freshness" Type="Edm.Int32"/>
+                <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Time Stamp Long Form" sap:quickinfo="UTC time stamp in long form (YYYYMMDDhhmmss,mmmuuun)"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name"/>
+                <Property Name="LastChangedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Time Stamp Long Form" sap:quickinfo="UTC time stamp in long form (YYYYMMDDhhmmss,mmmuuun)"/>
+                <NavigationProperty Name="to_Lines" Relationship="ZSD_005_BATCH_SRV_SRV.assoc_CC9F84676BE059726E9A10080B03743A" FromRole="FromRole_assoc_CC9F84676BE059726E9A10080B03743A" ToRole="ToRole_assoc_CC9F84676BE059726E9A10080B03743A"/>
+            </EntityType>
+            <EntityType Name="ZSD_005_C_LINEType" sap:label="Consumption layer Line" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="BatchLineGuid"/>
+                </Key>
+                <Property Name="BatchLineGuid" Type="Edm.Guid" Nullable="false" sap:label="Line_ID" sap:quickinfo="Batch Line ID element"/>
+                <Property Name="BatchGuid" Type="Edm.Guid" sap:label="Batch_Id" sap:quickinfo="Batch_ID element"/>
+                <Property Name="LotGuid" Type="Edm.Guid" sap:label="Lot_ID" sap:quickinfo="Guid voor Lot"/>
+                <Property Name="LotOrigin" Type="Edm.String" MaxLength="50" sap:display-format="UpperCase" sap:label="Origin" sap:quickinfo="Origin element"/>
+                <Property Name="InputKg" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Input_Kg" sap:quickinfo="Input element"/>
+                <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Time Stamp Long Form" sap:quickinfo="UTC time stamp in long form (YYYYMMDDhhmmss,mmmuuun)"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name"/>
+                <Property Name="LastChangedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Time Stamp Long Form" sap:quickinfo="UTC time stamp in long form (YYYYMMDDhhmmss,mmmuuun)"/>
+            </EntityType>
+            <EntityType Name="ZSD_005_VH_BATCH_STATUSType" sap:label="Value Help Batch Status" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Status"/>
+                </Key>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="15" sap:display-format="UpperCase" sap:label="Correcte batch status element" sap:heading=""/>
+            </EntityType>
+            <EntityType Name="ZSD_005_VH_PROFILEType" sap:label="Value Help Profile" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RoastProfile"/>
+                </Key>
+                <Property Name="RoastProfile" Type="Edm.String" Nullable="false" MaxLength="15" sap:display-format="UpperCase" sap:label="Profile" sap:quickinfo="Correcte profile element"/>
+            </EntityType>
+            <Association Name="assoc_CC9F84676BE059726E9A10080B03743A" sap:content-version="1">
+                <End Type="ZSD_005_BATCH_SRV_SRV.ZSD_005_C_BATCHType" Multiplicity="1" Role="FromRole_assoc_CC9F84676BE059726E9A10080B03743A"/>
+                <End Type="ZSD_005_BATCH_SRV_SRV.ZSD_005_C_LINEType" Multiplicity="*" Role="ToRole_assoc_CC9F84676BE059726E9A10080B03743A"/>
+            </Association>
+            <EntityContainer Name="ZSD_005_BATCH_SRV_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZSD_005_C_BATCH" EntityType="ZSD_005_BATCH_SRV_SRV.ZSD_005_C_BATCHType" sap:content-version="1"/>
+                <EntitySet Name="ZSD_005_C_LINE" EntityType="ZSD_005_BATCH_SRV_SRV.ZSD_005_C_LINEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZSD_005_VH_BATCH_STATUS" EntityType="ZSD_005_BATCH_SRV_SRV.ZSD_005_VH_BATCH_STATUSType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZSD_005_VH_PROFILE" EntityType="ZSD_005_BATCH_SRV_SRV.ZSD_005_VH_PROFILEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_CC9F84676BE059726E9A10080B03743A" Association="ZSD_005_BATCH_SRV_SRV.assoc_CC9F84676BE059726E9A10080B03743A" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ZSD_005_C_BATCH" Role="FromRole_assoc_CC9F84676BE059726E9A10080B03743A"/>
+                    <End EntitySet="ZSD_005_C_LINE" Role="ToRole_assoc_CC9F84676BE059726E9A10080B03743A"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="ZSD_005_BATCH_SRV_SRV.ZSD_005_C_BATCHType/RoastProfile" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Value Help Profile"/>
+                        <PropertyValue Property="CollectionPath" String="ZSD_005_VH_PROFILE"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="RoastProfile"/>
+                                    <PropertyValue Property="ValueListProperty" String="RoastProfile"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZSD_005_BATCH_SRV_SRV.ZSD_005_C_BATCHType/Status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Value Help Batch Status"/>
+                        <PropertyValue Property="CollectionPath" String="ZSD_005_VH_BATCH_STATUS"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                                    <PropertyValue Property="ValueListProperty" String="Status"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="ZSD_005_BATCH_SRV_SRV.ZSD_005_BATCH_SRV_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ZSD_005_BATCH_SRV_SRV.ZSD_005_BATCH_SRV_SRV_Entities/ZSD_005_C_BATCH" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Lines"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://M02P.UCC.CLOUD:443/sap/opu/odata/sap/ZSD_005_BATCH_SRV_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://M02P.UCC.CLOUD:443/sap/opu/odata/sap/ZSD_005_BATCH_SRV_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
